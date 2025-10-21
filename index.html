@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema completo de gestão para condomínios - ESIC">
+    <title>ESIC - Sistema de Gestão Condominial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/locker-system.css">
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="login-screen" class="screen active">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                    <h1>ESIC</h1>
+                </div>
+                <p class="subtitle">Sistema de Gestão Condominial</p>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email *</label>
+                        <div class="input-wrapper">
+                            <input type="email" id="login-email" required autocomplete="email">
+                            <i class="fas fa-envelope input-icon"></i>
+                        </div>
+                        <div class="error-message" id="login-email-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Senha *</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="login-password" required autocomplete="current-password">
+                            <i class="fas fa-lock input-icon"></i>
+                            <button type="button" class="toggle-password" onclick="togglePassword('login-password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="login-password-error"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Entrar
+                    </button>
+                </form>
+                
+                <button class="btn-secondary" onclick="showRegister()">
+                    <i class="fas fa-user-plus"></i>
+                    Criar Nova Conta
+                </button>
+
+                <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e9ecef;">
+                    <p style="font-size: 0.9rem; color: #6c757d; margin-bottom: 15px;">Contas de teste:</p>
+                    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                        <button class="btn-secondary" style="width: auto; padding: 8px 16px; font-size: 0.8rem;" onclick="fillDemoCredentials('morador')">
+                            <i class="fas fa-user"></i> Morador
+                        </button>
+                        <button class="btn-secondary" style="width: auto; padding: 8px 16px; font-size: 0.8rem;" onclick="fillDemoCredentials('sindico')">
+                            <i class="fas fa-user-tie"></i> Síndico
+                        </button>
+                        <button class="btn-secondary" style="width: auto; padding: 8px 16px; font-size: 0.8rem;" onclick="fillDemoCredentials('admin')">
+                            <i class="fas fa-crown"></i> Admin
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Registro -->
+    <div id="register-screen" class="screen">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                    <h1>ESIC</h1>
+                </div>
+                <p class="subtitle">Criar Nova Conta</p>
+                
+                <form id="register-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-nome">Nome Completo *</label>
+                            <div class="input-wrapper">
+                                <input type="text" id="reg-nome" required>
+                                <i class="fas fa-user input-icon"></i>
+                            </div>
+                            <div class="error-message" id="reg-nome-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email *</label>
+                            <div class="input-wrapper">
+                                <input type="email" id="reg-email" required>
+                                <i class="fas fa-envelope input-icon"></i>
+                            </div>
+                            <div class="error-message" id="reg-email-error"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-apartamento">Apartamento *</label>
+                            <div class="input-wrapper">
+                                <input type="text" id="reg-apartamento" required placeholder="Ex: 101, 205">
+                                <i class="fas fa-home input-icon"></i>
+                            </div>
+                            <div class="error-message" id="reg-apartamento-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-telefone">Telefone *</label>
+                            <div class="input-wrapper">
+                                <input type="tel" id="reg-telefone" required placeholder="(11) 99999-9999">
+                                <i class="fas fa-phone input-icon"></i>
+                            </div>
+                            <div class="error-message" id="reg-telefone-error"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-password">Senha *</label>
+                            <div class="input-wrapper">
+                                <input type="password" id="reg-password" required>
+                                <i class="fas fa-lock input-icon"></i>
+                                <button type="button" class="toggle-password" onclick="togglePassword('reg-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="reg-password-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-confirm-password">Confirmar Senha *</label>
+                            <div class="input-wrapper">
+                                <input type="password" id="reg-confirm-password" required>
+                                <i class="fas fa-lock input-icon"></i>
+                                <button type="button" class="toggle-password" onclick="togglePassword('reg-confirm-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="reg-confirm-password-error"></div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-user-plus"></i>
+                        Criar Conta
+                    </button>
+                    
+                    <div class="success-message" id="register-success"></div>
+                </form>
+                
+                <button class="btn-secondary" onclick="showLogin()">
+                    <i class="fas fa-arrow-left"></i>
+                    Voltar ao Login
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Principal -->
+    <div id="dashboard-screen" class="screen">
+        <header class="main-header">
+            <div class="logo-header">
+                <i class="fas fa-building"></i>
+                <h1>ESIC</h1>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">U</div>
+                <span id="user-name">Usuário</span>
+                <span id="user-role" class="status-badge status-available">Morador</span>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <h2 style="margin-bottom: 30px; color: var(--dark); font-weight: 700;">
+                <i class="fas fa-tachometer-alt"></i>
+                Painel de Controle
+            </h2>
+            
+            <div class="dashboard-nav" id="dashboard-nav">
+                <!-- Cards serão inseridos dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela do Armário Inteligente -->
+    <div id="locker-screen" class="screen">
+        <header class="main-header">
+            <div class="content-header">
+                <button class="back-btn" onclick="showDashboard()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Armário Inteligente</h2>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <div class="content-grid">
+                <div class="card">
+                    <h3><i class="fas fa-chart-bar"></i> Status dos Armários</h3>
+                    <div class="stats-grid" id="locker-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="stats-livres">0</div>
+                            <div class="stat-label">Livres</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="stats-ocupados">0</div>
+                            <div class="stat-label">Ocupados</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="stats-manutencao">0</div>
+                            <div class="stat-label">Manutenção</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="stats-reservados">0</div>
+                            <div class="stat-label">Reservados</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-box-open"></i> Armários Disponíveis</h3>
+                <div class="lockers-grid" id="lockers-grid">
+                    <!-- Armários serão inseridos dinamicamente -->
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-history"></i> Histórico de Uso</h3>
+                <div class="table-container">
+                    <table id="locker-history-table">
+                        <thead>
+                            <tr>
+                                <th>Armário</th>
+                                <th>Usuário</th>
+                                <th>Ação</th>
+                                <th>Data/Hora</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="locker-history-body">
+                            <!-- Histórico será inserido dinamicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Escolha de Acesso -->
+    <div id="access-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-unlock-alt"></i> Escolha o Método de Acesso</h3>
+                <button class="modal-close" onclick="closeAccessModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Selecione como deseja acessar o <strong>Armário <span id="modal-locker-number">01</span></strong>:</p>
+                
+                <div class="access-options">
+                    <button class="access-option" onclick="selectAccessMethod('faceid')">
+                        <div class="option-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="option-content">
+                            <h4>Face ID</h4>
+                            <p>Reconhecimento facial rápido e seguro</p>
+                        </div>
+                        <div class="option-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </button>
+                    
+                    <button class="access-option" onclick="selectAccessMethod('qrcode')">
+                        <div class="option-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div class="option-content">
+                            <h4>QR Code</h4>
+                            <p>Escaneie o código QR para acesso</p>
+                        </div>
+                        <div class="option-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela Face ID -->
+    <div id="face-id-screen" class="screen">
+        <header class="main-header">
+            <div class="content-header">
+                <button class="back-btn" onclick="showLocker()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2><i class="fas fa-user-check"></i> Face ID - Armário Inteligente</h2>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <div class="face-id-container">
+                <div class="face-id-card">
+                    <div class="face-id-header">
+                        <h3>
+                            <i class="fas fa-user-check"></i>
+                            Reconhecimento Facial
+                        </h3>
+                        <p>Posicione seu rosto na câmera para acessar o armário selecionado</p>
+                    </div>
+
+                    <div class="camera-container">
+                        <video id="faceIdVideo" autoplay muted></video>
+                        <div class="camera-overlay"></div>
+                        <div class="camera-frame"></div>
+                    </div>
+
+                    <div class="status-message" id="faceIdStatus">
+                        <i class="fas fa-camera"></i>
+                        Aguardando câmera...
+                    </div>
+
+                    <div class="controls">
+                        <button class="btn-primary" id="faceIdScanBtn" onclick="startFaceRecognition()">
+                            <i class="fas fa-play" id="faceIdScanIcon"></i>
+                            <span id="faceIdScanText">Iniciar Reconhecimento</span>
+                        </button>
+                        <button class="btn-success" id="faceIdRegisterBtn" onclick="registerUserFace()" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                            <i class="fas fa-user-plus"></i>
+                            Cadastrar Face
+                        </button>
+                        <button class="btn-secondary" onclick="toggleFaceIdCamera()">
+                            <i class="fas fa-video" id="faceIdCameraIcon"></i>
+                            <span id="faceIdCameraText">Parar Câmera</span>
+                        </button>
+                    </div>
+
+                    <div class="locker-info">
+                        <h4>Armário Selecionado:</h4>
+                        <div class="selected-locker" id="selectedLockerDisplay">01</div>
+                        <p>Clique em "Iniciar Reconhecimento" quando estiver pronto</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela QR Code -->
+    <div id="qr-code-screen" class="screen">
+        <header class="main-header">
+            <div class="content-header">
+                <button class="back-btn" onclick="showLocker()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2><i class="fas fa-qrcode"></i> QR Code - Armário Inteligente</h2>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <div class="qr-code-container">
+                <div class="qr-code-card">
+                    <div class="qr-code-header">
+                        <h3>
+                            <i class="fas fa-qrcode"></i>
+                            Acesso por QR Code
+                        </h3>
+                        <p>Escaneie o código QR ou use a câmera para ler códigos</p>
+                    </div>
+
+                    <div class="qr-tabs">
+                        <button class="qr-tab active" onclick="showQrTab('generate')">
+                            <i class="fas fa-qrcode"></i>
+                            Gerar QR Code
+                        </button>
+                        <button class="qr-tab" onclick="showQrTab('scan')">
+                            <i class="fas fa-camera"></i>
+                            Escanear QR Code
+                        </button>
+                    </div>
+
+                    <div class="qr-content">
+                        <!-- Aba Gerar QR Code -->
+                        <div id="qr-generate-tab" class="qr-tab-content active">
+                            <div class="qr-display" id="qr-display">
+                                <div class="qr-placeholder">
+                                    <i class="fas fa-qrcode"></i>
+                                    <p>QR Code será gerado aqui</p>
+                                </div>
+                            </div>
+                            
+                            <div class="qr-info">
+                                <h4>Armário Selecionado:</h4>
+                                <div class="selected-locker" id="qrSelectedLockerDisplay">01</div>
+                                <p>Código válido por <span id="qr-timer">5:00</span> minutos</p>
+                            </div>
+
+                            <div class="controls">
+                                <button class="btn-primary" onclick="generateQrCode()">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Gerar Novo Código
+                                </button>
+                                <button class="btn-secondary" onclick="openWithQrCode()">
+                                    <i class="fas fa-unlock"></i>
+                                    Abrir Armário
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Aba Escanear QR Code -->
+                        <div id="qr-scan-tab" class="qr-tab-content">
+                            <div class="qr-scanner" id="qr-scanner">
+                                <video id="qrScanVideo" autoplay muted></video>
+                                <div class="scanner-overlay">
+                                    <div class="scanner-frame"></div>
+                                </div>
+                            </div>
+
+                            <div class="scanner-status" id="scannerStatus">
+                                <i class="fas fa-camera"></i>
+                                Aguardando câmera...
+                            </div>
+
+                            <div class="controls">
+                                <button class="btn-primary" id="startScanBtn" onclick="startQrScanner()">
+                                    <i class="fas fa-play"></i>
+                                    Iniciar Scanner
+                                </button>
+                                <button class="btn-secondary" onclick="stopQrScanner()">
+                                    <i class="fas fa-stop"></i>
+                                    Parar Scanner
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Outras telas do sistema (Avisos, Reservas, etc.) -->
+    <!-- Mantendo as telas existentes sem modificações -->
+    
+    <!-- Tela de Avisos (Síndico) -->
+    <div id="avisos-screen" class="screen">
+        <header class="main-header">
+            <div class="content-header">
+                <button class="back-btn" onclick="showDashboard()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Área de Avisos</h2>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <div class="card" id="criar-aviso-card" style="display: none;">
+                <h3><i class="fas fa-plus-circle"></i> Criar Novo Aviso</h3>
+                <form id="aviso-form">
+                    <div class="form-group">
+                        <label for="aviso-titulo">Título do Aviso *</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="aviso-titulo" required placeholder="Digite o título do aviso">
+                            <i class="fas fa-heading input-icon"></i>
+                        </div>
+                        <div class="error-message" id="aviso-titulo-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="aviso-conteudo">Conteúdo do Aviso *</label>
+                        <div class="input-wrapper">
+                            <textarea id="aviso-conteudo" required placeholder="Digite o conteúdo do aviso..." style="width: 100%; min-height: 120px; padding: 15px; border: 2px solid #e9ecef; border-radius: 12px; resize: vertical;"></textarea>
+                        </div>
+                        <div class="error-message" id="aviso-conteudo-error"></div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="aviso-prioridade">Prioridade</label>
+                            <div class="input-wrapper">
+                                <select id="aviso-prioridade">
+                                    <option value="normal">Normal</option>
+                                    <option value="alta">Alta</option>
+                                    <option value="urgente">Urgente</option>
+                                </select>
+                                <i class="fas fa-exclamation-triangle input-icon"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="aviso-categoria">Categoria</label>
+                            <div class="input-wrapper">
+                                <select id="aviso-categoria">
+                                    <option value="geral">Geral</option>
+                                    <option value="manutencao">Manutenção</option>
+                                    <option value="seguranca">Segurança</option>
+                                    <option value="financeiro">Financeiro</option>
+                                    <option value="eventos">Eventos</option>
+                                </select>
+                                <i class="fas fa-tag input-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="cancelarAviso()">
+                            <i class="fas fa-times"></i>
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Publicar Aviso
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 20px;">
+                    <h3><i class="fas fa-bullhorn"></i> Avisos do Condomínio</h3>
+                    <button class="btn-primary" id="btn-novo-aviso" onclick="mostrarFormularioAviso()" style="display: none;">
+                        <i class="fas fa-plus"></i>
+                        Novo Aviso
+                    </button>
+                </div>
+                
+                <div id="avisos-lista">
+                    <div class="aviso-item">
+                        <div class="aviso-header">
+                            <h4>Manutenção do Elevador</h4>
+                            <span class="status-badge status-occupied">Alta</span>
+                        </div>
+                        <p>O elevador social passará por manutenção preventiva no dia 15/12. Pedimos a compreensão de todos.</p>
+                        <div class="aviso-footer">
+                            <span><i class="fas fa-user"></i> Síndico</span>
+                            <span><i class="fas fa-calendar"></i> 10/12/2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Reservas -->
+    <div id="reservas-screen" class="screen">
+        <header class="main-header">
+            <div class="content-header">
+                <button class="back-btn" onclick="showDashboard()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Reserva de Áreas</h2>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <div class="content-grid">
+                <div class="card">
+                    <h3><i class="fas fa-calendar-plus"></i> Reserva Rápida</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <button class="nav-card" onclick="reservarRapido('Salão de Festas')" style="padding: 20px;">
+                            <i class="fas fa-glass-cheers" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                            <h4>Salão de Festas</h4>
+                        </button>
+                        <button class="nav-card" onclick="reservarRapido('Churrasqueira')" style="padding: 20px;">
+                            <i class="fas fa-fire" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                            <h4>Churrasqueira</h4>
+                        </button>
+                        <button class="nav-card" onclick="reservarRapido('Piscina')" style="padding: 20px;">
+                            <i class="fas fa-swimming-pool" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                            <h4>Piscina</h4>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-calendar-alt"></i> Nova Reserva</h3>
+                <form id="reserva-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reserva-area">Área *</label>
+                            <div class="input-wrapper">
+                                <select id="reserva-area" required>
+                                    <option value="">Selecione uma área</option>
+                                    <option value="Salão de Festas">Salão de Festas</option>
+                                    <option value="Churrasqueira">Churrasqueira</option>
+                                    <option value="Piscina">Piscina</option>
+                                    <option value="Quadra">Quadra Esportiva</option>
+                                    <option value="Playground">Playground</option>
+                                </select>
+                                <i class="fas fa-map-marker-alt input-icon"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reserva-data">Data *</label>
+                            <div class="input-wrapper">
+                                <input type="date" id="reserva-data" required>
+                                <i class="fas fa-calendar input-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reserva-periodo">Período *</label>
+                            <div class="input-wrapper">
+                                <select id="reserva-periodo" required>
+                                    <option value="">Selecione o período</option>
+                                    <option value="Manhã (08:00 - 12:00)">Manhã (08:00 - 12:00)</option>
+                                    <option value="Tarde (12:00 - 18:00)">Tarde (12:00 - 18:00)</option>
+                                    <option value="Noite (18:00 - 22:00)">Noite (18:00 - 22:00)</option>
+                                    <option value="Dia todo (08:00 - 22:00)">Dia todo (08:00 - 22:00)</option>
+                                </select>
+                                <i class="fas fa-clock input-icon"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reserva-observacoes">Observações</label>
+                            <div class="input-wrapper">
+                                <textarea id="reserva-observacoes" placeholder="Observações adicionais..." style="width: 100%; min-height: 80px; padding: 15px; border: 2px solid #e9ecef; border-radius: 12px; resize: vertical;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-check"></i>
+                            Confirmar Reserva
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Vagas -->
+    <div id="vagas-screen" class="screen">
+        <header class="main-header">
+            <div class="content-header">
+                <button class="back-btn" onclick="showDashboard()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Vagas de Garagem</h2>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <div class="card" id="admin-vagas-card" style="display: none;">
+                <h3><i class="fas fa-cog"></i> Gerenciar Vagas</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vaga-numero">Número da Vaga</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="vaga-numero" placeholder="Ex: 001, 025">
+                            <i class="fas fa-hashtag input-icon"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="vaga-status">Status</label>
+                        <div class="input-wrapper">
+                            <select id="vaga-status">
+                                <option value="livre">Livre</option>
+                                <option value="ocupada">Ocupada</option>
+                                <option value="visitante">Visitante</option>
+                                <option value="reservada">Reservada</option>
+                            </select>
+                            <i class="fas fa-car input-icon"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <button class="btn-primary" onclick="atualizarVaga()" style="margin-top: 25px;">
+                            <i class="fas fa-save"></i>
+                            Atualizar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-car"></i> Mapa de Vagas</h3>
+                <div class="vagas-grid" id="vagas-grid">
+                    <!-- Vagas serão inseridas dinamicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Relatórios -->
+    <div id="relatorios-screen" class="screen">
+        <header class="main-header">
+            <div class="content-header">
+                <button class="back-btn" onclick="showDashboard()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Relatórios</h2>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <div class="content-grid">
+                <div class="card">
+                    <h3><i class="fas fa-chart-pie"></i> Resumo Geral</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: 900; color: #2980b9;">45</div>
+                            <div style="font-size: 0.9rem; color: #6c757d;">Total de Usuários</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: 900; color: #27ae60;">12</div>
+                            <div style="font-size: 0.9rem; color: #6c757d;">Reservas Ativas</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: 900; color: #f39c12;">8</div>
+                            <div style="font-size: 0.9rem; color: #6c757d;">Avisos Publicados</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: 900; color: #e74c3c;">3</div>
+                            <div style="font-size: 0.9rem; color: #6c757d;">Vagas Livres</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/locker-system.js"></script>
+    <script src="js/face-id-real.js"></script>
+    <script src="js/qr-code-real.js"></script>
+</body>
+</html>
